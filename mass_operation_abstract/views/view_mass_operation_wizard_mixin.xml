@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <record id="view_mass_operation_wizard_mixin_form" model="ir.ui.view">
+      <field name="model">mass.operation.wizard.mixin</field>
+      <field name="arch" type="xml">
+        <form>
+          <header/>
+          <p class="oe_grey" invisible="not message"><field name="message"/></p>
+          <p class="alert alert-info" role="alert" invisible="not operation_description_info"><field name="operation_description_info"/></p>
+          <p class="alert alert-warning" role="alert" invisible="not operation_description_warning"><field name="operation_description_warning"/></p>
+          <p class="alert alert-danger" role="alert" invisible="not operation_description_danger"><field name="operation_description_danger"/></p>
+          <group name="custom_info"/>
+          <footer>
+            <button string="Apply" name="button_apply" type="object" class="oe_highlight"/>
+            <button string="Cancel" class="oe_link" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>

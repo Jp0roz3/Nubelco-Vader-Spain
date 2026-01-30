@@ -1,0 +1,33 @@
+
+<odoo>
+  <data>
+
+    <!-- Acción -->
+    <record id="ayco_api_settings_action" model="ir.actions.act_window">
+      <field name="name">Ayco API</field>
+      <field name="res_model">ayco.api.settings</field>
+      <field name="view_mode">tree,form</field>
+      <field name="target">current</field>
+    </record>
+
+    <!-- Menús -->
+    <menuitem id="menu_sensovader_root"
+              name="Sensovader"
+              sequence="10"
+              groups="sensovader.sensovader_superusuario"/>
+
+    <menuitem id="menu_sensovader_configuracion"
+              name="Configuración"
+              parent="menu_sensovader_root"
+              sequence="20"
+              groups="sensovader.sensovader_superusuario"/>
+
+    <menuitem id="menu_configuracion_ayco_api"
+              name="Ayco API"
+              parent="menu_sensovader_configuracion"
+              sequence="30"
+              action="ayco_api_settings_action"
+              groups="sensovader.sensovader_superusuario"/>
+
+  </data>
+</odoo>

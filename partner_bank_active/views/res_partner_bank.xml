@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2017-2019 ACSONE SA/NV
+ License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+  <data>
+
+    <!-- FORM view -->
+    <record model="ir.ui.view" id="res_partner_bank_form_view">
+      <field name="name">res.partner.bank.form (in partner_bank_active)</field>
+      <field name="model">res.partner.bank</field>
+      <field name="inherit_id" ref="base.view_partner_bank_form"/>
+      <field name="arch" type="xml">
+        <!-- Odoo 18: anchor on sheet which is stable -->
+        <xpath expr="//sheet" position="inside">
+          <field name="active" invisible="1"/>
+          <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+        </xpath>
+      </field>
+    </record>
+
+    <!-- LIST view -->
+    <record model="ir.ui.view" id="res_partner_bank_list_view">
+      <field name="name">res.partner.bank.list (in partner_bank_active)</field>
+      <field name="model">res.partner.bank</field>
+      <field name="inherit_id" ref="base.view_partner_bank_tree"/>
+      <field name="arch" type="xml">
+        <xpath expr="//list" position="attributes">
+          <attribute name="decoration-muted">not active</attribute>
+        </xpath>
+      </field>
+    </record>
+
+    <!-- SEARCH view -->
+    <record model="ir.ui.view" id="res_partner_bank_search_view">
+      <field name="name">res.partner.bank.search (in partner_bank_active)</field>
+      <field name="model">res.partner.bank</field>
+      <field name="inherit_id" ref="base.view_partner_bank_search"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='partner_id']" position="after">
+          <separator/>
+          <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+        </xpath>
+      </field>
+    </record>
+
+  </data>
+</odoo>

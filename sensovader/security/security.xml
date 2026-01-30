@@ -1,0 +1,11 @@
+<odoo>
+  <data>
+
+    <!-- Grupo "Superusuario Sensovader" -->
+    <record id="sensovader_superusuario" model="res.groups">
+      <field name="name">Sensovader Superusuario</field>
+      <field name="category_id" ref="base.module_category_tools"/>
+    </record>
+
+  </data>
+</odoo>

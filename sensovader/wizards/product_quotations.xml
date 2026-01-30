@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="wzd_prod_quotations_customer_view_form" model="ir.ui.view">
+            <field name="name">wzd.prod.quotations.customer.view.form</field>
+            <field name="model">wzd.prod.quotations.customer</field>
+            <field name="arch" type="xml">
+                <form string="Productos ofertados">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            </group>
+                        </group>
+                        <footer>
+                            <button string="Imprimir" name="get_products_offerted" type="object" class="oe_highlight"/>
+                            <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="wzd_prod_quotations_customer_action" model="ir.actions.act_window">
+            <field name="name">Productos ofertados</field>
+            <field name="res_model">wzd.prod.quotations.customer</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+        </record>
+
+        <menuitem
+            id="wzd_prod_quotations_customer_menu"
+            name="Productos ofertados"
+            action="wzd_prod_quotations_customer_action"
+            groups="sales_team.group_sale_manager"
+            parent="sale.menu_sale_report"
+            sequence="6"/>
+    </data>
+</odoo>

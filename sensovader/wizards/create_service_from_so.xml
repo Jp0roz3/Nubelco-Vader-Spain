@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="wzd_create_service_from_so_view_form" model="ir.ui.view">
+        <field name="name">wzd.create.service.from.so.view.form</field>
+        <field name="model">wzd.create.service.from.so</field>
+        <field name="arch" type="xml">
+            <form string="Crear servicio">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="machine" options="{'no_create': True}"/>
+                            <field name="serie_id" options="{'no_create': True}"/>
+                            <field name="is_urgent" widget="boolean_toggle"/>
+                            <field name="service_type" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="order_id" readonly="1" options="{'no_create': True}"/>
+                            <field name="customer" readonly="1" options="{'no_create': True}" force_save="1"/>
+                            <field name="customer_address" options="{'no_create': True}" force_save="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button string="Crear servicio" type="object" name="create_service" class="btn btn-primary"/>
+                        <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

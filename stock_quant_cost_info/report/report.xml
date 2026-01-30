@@ -1,0 +1,13 @@
+
+<odoo>
+  <record id="action_report_quant_cost_info" model="ir.actions.report">
+    <field name="name">Quant Adjustment Cost</field>
+    <field name="model">stock.quant</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">stock_quant_cost_info.report_quant_cost_info</field>
+    <field name="report_file">stock_quant_cost_info.report_quant_cost_info</field>
+    <field name="print_report_name">(object and object.product_id.display_name) and 'Quant - %s' % object.product_id.display_name or 'Quants'</field>
+    <field name="binding_model_id" ref="stock.model_stock_quant"/>
+    <field name="binding_type">report</field>
+  </record>
+</odoo>

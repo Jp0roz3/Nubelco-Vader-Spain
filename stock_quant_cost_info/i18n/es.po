@@ -1,0 +1,30 @@
+
+# Translation of Odoo Server.
+# Modules:
+#   * stock_quant_cost_info  (Odoo 18.0)
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0
+"
+"Language: es
+"
+"Content-Type: text/plain; charset=UTF-8
+"
+"Plural-Forms: nplurals=2; plural=(n != 1);
+"
+
+#. module: stock_quant_cost_info
+#: model:ir.model.fields,field_description:stock_quant_cost_info.field_stock_quant__adjustment_cost
+msgid "Adjustment cost"
+msgstr "Coste de ajuste"
+
+#. module: stock_quant_cost_info
+#: model_terms:ir.ui.view,arch_db:stock_quant_cost_info.view_stock_quant_list_cost_info_standalone
+msgid "Stock Quants (Cost Info)"
+msgstr "Quants de stock (Coste)"
+
+#. module: stock_quant_cost_info
+#: model_terms:ir.ui.view,arch_db:stock_quant_cost_info.view_stock_quant_list_cost_info_standalone
+msgid "Total"
+msgstr "Total"

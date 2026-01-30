@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <record id="view_mass_operation_mixin_search" model="ir.ui.view">
+      <field name="model">mass.operation.mixin</field>
+      <field name="arch" type="xml">
+        <search>
+          <field name="name"/>
+          <field name="model_id"/>
+          <field name="groups_id"/>
+        </search>
+      </field>
+    </record>
+
+    <record id="view_mass_operation_mixin_list" model="ir.ui.view">
+      <field name="model">mass.operation.mixin</field>
+      <!-- Odoo 18: list view replaces tree view -->
+      <field name="type">list</field>
+      <field name="arch" type="xml">
+        <list decoration-muted="ref_ir_act_window_id == False">
+          <field name="name"/>
+          <field name="model_id"/>
+          <field name="groups_id"/>
+          <field name="ref_ir_act_window_id" invisible="1"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_mass_operation_mixin_form" model="ir.ui.view">
+      <field name="model">mass.operation.mixin</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button name="enable_mass_operation" type="object" icon="fa-plus" class="btn btn-primary"
+                    string="Add sidebar button" invisible="ref_ir_act_window_id != False"
+                    help="Display a button in the sidebar of related model to open a wizard"/>
+            <button name="disable_mass_operation" type="object" icon="fa-minus" class="btn btn-default"
+                    string="Remove sidebar button" invisible="ref_ir_act_window_id == False"/>
+          </header>
+          <sheet>
+            <div class="oe_title">
+              <div class="oe_edit_only"><label for="name"/></div>
+              <h1><field name="name"/></h1>
+              <div class="oe_edit_only"><label for="action_name"/></div>
+              <h2><field name="action_name" readonly="ref_ir_act_window_id != False"/></h2>
+            </div>
+            <group>
+              <group>
+                <field name="model_id" readonly="ref_ir_act_window_id != False"/>
+                <field name="domain" readonly="ref_ir_act_window_id != False"/>
+                <field name="groups_id" readonly="ref_ir_act_window_id != False"/>
+              </group>
+              <group>
+                <field name="message"/>
+              </group>
+            </group>
+            <notebook>
+              <page name="setting" string="Settings"/>
+              <page name="technical" string="Technical Informations">
+                <group>
+                  <field name="ref_ir_act_window_id" invisible="ref_ir_act_window_id == False"/>
+                </group>
+              </page>
+            </notebook>
+          </sheet>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>

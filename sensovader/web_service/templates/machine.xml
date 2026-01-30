@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="xml_machine" name="XML MACHINE">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <get_datos_clienteResponse xmlns="http://vadersl.es/">
+          <get_datos_clienteResult>
+            <Codigo><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.codigo or '-'"/></t><t t-else="" t-esc="'-'"/></Codigo>
+            <Nombre><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.name or '-'"/></t> <t t-else="" t-esc="'-'"/></Nombre>
+            <Nombre2>-</Nombre2>
+            <Direccion><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.street or ''"/><t t-esc="' '"/><t t-esc="machine_id.last_customer.street2 or ''"/></t> <t t-else="" t-esc="'-'"/></Direccion>
+            <Codpost><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.zip or ''"/></t><t t-else="" t-esc="'-'"/></Codpost>
+            <Poblacion><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.city or ''"/></t><t t-else="" t-esc="'-'"/></Poblacion>
+            <Provincia><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.state_id.name or ''"/></t><t t-else="" t-esc="'-'"/></Provincia>
+            <Pais><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.country_id.code or ''"/></t><t t-else="" t-esc="'-'"/></Pais>
+            <Ruta>15</Ruta>
+            <Cif><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.vat or ''"/></t><t t-else="" t-esc="'-'"/></Cif>
+            <Telefonos><t t-if="machine_id and machine_id.last_customer"><t t-esc="machine_id.last_customer.phone or ''"/><t t-esc="' '"/><t t-esc="machine_id.last_customer.mobile or ''"/></t> <t t-else="" t-esc="'-'"/></Telefonos>
+            <Serie><t t-esc="machine_id.serie_id.name"/></Serie>
+            <NombreMaquina><t t-esc="machine_id.product_id.name or ''"/></NombreMaquina>
+          </get_datos_clienteResult>
+        </get_datos_clienteResponse>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+</odoo>

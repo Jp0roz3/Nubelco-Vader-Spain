@@ -1,0 +1,52 @@
+
+<odoo>
+  <template id="report_quant_cost_info">
+    <t t-call="web.external_layout">
+      <div class="page">
+        <h2>Quant Adjustment Cost</h2>
+        <t t-if="docs">
+          <table class="table table-sm o_main_table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Location</th>
+                <th class="text-right">On Hand</th>
+                <th class="text-right">Counted</th>
+                <th class="text-right">Difference</th>
+                <th class="text-right">Unit Cost</th>
+                <th class="text-right"><strong>Adjustment cost</strong></th>
+              </tr>
+            </thead>
+            <tbody>
+              <t t-foreach="docs" t-as="quant">
+                <tr>
+                  <td><span t-field="quant.product_id.display_name"/></td>
+                  <td><span t-field="quant.location_id.complete_name"/></td>
+                  <td class="text-right"><span t-field="quant.quantity"/></td>
+                  <td class="text-right">
+                    <t t-if="hasattr(quant, 'inventory_quantity')">
+                      <span t-field="quant.inventory_quantity"/>
+                    </t>
+                    <t t-else="">
+                      <span>—</span>
+                    </t>
+                  </td>
+                  <td class="text-right">
+                    <t t-set="_counted" t-value="getattr(quant, 'inventory_quantity', 0.0)"/>
+                    <t t-set="_diff" t-value="_counted - (quant.quantity or 0.0)"/>
+                    <span t-esc="_diff"/>
+                  </td>
+                  <td class="text-right"><span t-field="quant.product_id.standard_price"/></td>
+                  <td class="text-right"><span t-field="quant.adjustment_cost"/></td>
+                </tr>
+              </t>
+            </tbody>
+          </table>
+        </t>
+        <t t-if="not docs">
+          <p>No records to print.</p>
+        </t>
+      </div>
+    </t>
+  </template>
+</odoo>

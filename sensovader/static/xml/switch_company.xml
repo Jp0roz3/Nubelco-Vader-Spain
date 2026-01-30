@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-extend="SwitchCompanyMenu">
+        <t t-jquery="div[role='menuitemcheckbox']" t-operation="attributes">
+            <attribute name="style" value="display:none;" />
+        </t>
+        
+        <t t-jquery=".company_label" t-operation="inner">
+            <i t-attf-class="fa fa-fw pt-2 #{company[0] === widget.current_company ? 'fa-check': ''}"/>
+            <t t-esc="company[1]"/>
+        </t>
+    </t>
+</templates>

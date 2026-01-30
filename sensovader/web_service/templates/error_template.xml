@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="xml_error_template" name="template_name">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <soap:Fault>
+          <faultcode>soap:Server</faultcode>
+          <faultstring><t t-esc="error"/></faultstring>
+          <detail/>
+        </soap:Fault>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+</odoo>

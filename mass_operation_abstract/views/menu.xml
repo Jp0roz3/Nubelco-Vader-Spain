@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <data>
+    <menuitem id="menu_mass_operation" name="Mass Operations" parent="base.menu_administration" sequence="11"/>
+  </data>
+</odoo>

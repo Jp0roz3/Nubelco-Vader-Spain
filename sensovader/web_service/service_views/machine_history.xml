@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="xml_service_materials" name="XML Service Materials">
+    <Material>
+      <Articulo><t t-esc="material.product_id.default_code or '-'"/></Articulo>
+      <Definicion><t t-esc="material.description or '-'"/></Definicion>
+      <Unidades><t t-esc="material.qty"/></Unidades>
+      <Precio><t t-esc="material.price"/></Precio>
+    </Material>
+  </template>
+  <template id="xml_service_template" name="XML Service template">
+    <Servicio t-if="service">
+      <Cliente>
+        <t t-if="service and service.customer">
+          <t t-esc="service.customer.codigo or '-'" />
+        </t>
+        <t t-else="" t-esc="'-'" />
+      </Cliente>
+      <ClienteNombre>
+        <t t-if="service and service.customer">
+          <t t-esc="service.customer.name or '-'" />
+        </t>
+        <t t-else="" t-esc="'-'" />
+      </ClienteNombre>
+      <Codigo>
+        <t t-esc="service.name" />
+      </Codigo>
+      <Serie>
+        <t t-esc="service.serie_id.name" /></Serie>
+      <FechaIni>
+        <t t-raw="(service.date.strftime('%d/%m/%Y')) if service.date else '-'" /></FechaIni>
+      <Servi>
+        <t t-esc="service.service or '-'" /></Servi>
+      <Solucion>
+        <t t-esc="service.solution or '-'" /></Solucion>
+      <Tecnico>
+        <t t-esc="service.dest_technician_id.name or '-'" /></Tecnico>
+      <t t-set="total_materiales" t-value="0"/>
+      <Materiales>
+        <t t-if="(service.state in ('draft', 'sent') and service.material_ids) or (not service.material_out_ids and service.material_ids)">
+          <t t-foreach="service.material_ids" t-as="material">
+            <t t-call="sensovader.xml_service_materials" />
+          </t>
+          <t t-set="total_materiales" t-value="len(service.material_ids)" />
+        </t>
+        <t t-elif="service.material_out_ids">
+          <t t-foreach="service.material_out_ids" t-as="material">
+            <t t-call="sensovader.xml_service_materials" />
+          </t>
+          <t t-set="total_materiales" t-value="len(service.material_out_ids)" />
+        </t>
+      </Materiales>
+      <NumeroMateriales><t t-esc="total_materiales" /></NumeroMateriales>
+    </Servicio>
+  </template>
+  <template id="xml_machine_history" name="Machine History">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <_get_historico_maquinaResponse xmlns="http://vadersl.es/">
+          <_get_historico_maquinaResult>
+            <t t-foreach="service_ids" t-as="service">
+              <t t-call="sensovader.xml_service_template"/>
+            </t>
+          </_get_historico_maquinaResult>
+        </_get_historico_maquinaResponse>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+  <template id="xml_machine_art_history" name="XML ART HISTORY">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <get_historico_articulosResponse xmlns="http://vadersl.es/">
+          <get_historico_articulosResult>
+            <t t-foreach="material_ids" t-as="material">
+              <t t-call="sensovader.xml_service_materials"/>
+            </t>
+            <t t-foreach="material_out_ids" t-as="material">
+              <t t-call="sensovader.xml_service_materials"/>
+            </t>
+          </get_historico_articulosResult>
+        </get_historico_articulosResponse>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+</odoo>

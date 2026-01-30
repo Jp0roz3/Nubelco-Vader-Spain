@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ayco_api_settings_super,access_ayco_api_settings_super,model_ayco_api_settings,sensovader.sensovader_superusuario,1,1,1,1

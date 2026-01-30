@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="set_materials_service" name="XML SET Materials Result">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <set_materiales_servicioResponse xmlns="http://vadersl.es/">
+          <set_materiales_servicioResult>
+            <Resultado><t t-esc='result'/></Resultado>
+            <Mensaje><t t-esc='msg'/></Mensaje>
+          </set_materiales_servicioResult>
+        </set_materiales_servicioResponse>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+</odoo>

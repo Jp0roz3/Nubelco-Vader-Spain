@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="xml_articulo" name="XML Articulo">
+    <Articulo>
+      <Codigo><t t-esc="product.default_code"/></Codigo>
+      <Nombre><t t-esc="product.name"/></Nombre>
+      <Marca><t t-esc="product.marca"/></Marca>
+    </Articulo>
+  </template>
+  <template id="xml_articulos" name="XML Articulos">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <consulta_articulosResponse xmlns="http://vadersl.es/">
+          <consulta_articulosResult>
+            <t t-foreach="product_ids" t-as="product">
+              <t t-call="sensovader.xml_articulo"/>
+            </t>
+          </consulta_articulosResult>
+        </consulta_articulosResponse>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+</odoo>

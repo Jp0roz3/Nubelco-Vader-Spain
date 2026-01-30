@@ -1,0 +1,40 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * stock_inventory_include_exhausted
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: stock_inventory_include_exhausted
+msgid "Include Exhausted"
+msgstr "Incluir productos sin existencias"
+
+#. module: stock_inventory_include_exhausted
+msgid "Generate Lines"
+msgstr "Generar líneas"
+
+#. module: stock_inventory_include_exhausted
+msgid "Include Child Locations"
+msgstr "Incluir ubicaciones hijas"
+
+#. module: stock_inventory_include_exhausted
+msgid "Locations"
+msgstr "Ubicaciones"
+
+#. module: stock_inventory_include_exhausted
+msgid "Products"
+msgstr "Productos"
+
+#. module: stock_inventory_include_exhausted
+msgid "If empty, warehouse stock locations will be used."
+msgstr "Si está vacío, se usarán las ubicaciones de stock del almacén."
+
+#. module: stock_inventory_include_exhausted
+msgid "If empty, all storable products will be considered."
+msgstr "Si está vacío, se considerarán todos los productos almacenables."

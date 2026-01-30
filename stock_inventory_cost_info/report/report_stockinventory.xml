@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <template id='report_inventory_cost_info'>
+        <t t-call='web.external_layout'>
+            <div class='page'>
+                <h2>Inventory Adjustment Cost</h2>
+                <p>This report lists the selected inventory adjustment lines (quants).</p>
+                <table class='table table-sm o_main_table'>
+                    <thead>
+                        <tr>
+                            <th>Location</th>
+                            <th>Product</th>
+                            <th class='text-end'>On Hand</th>
+                            <th class='text-end'>Counted</th>
+                            <th class='text-end'>Difference</th>
+                            <th class='text-end'><strong>Adjustment cost</strong></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach='docs' t-as='line'>
+                            <tr>
+                                <td><span t-field='line.location_id'/></td>
+                                <td><span t-field='line.product_id'/></td>
+                                <td class='text-end'><span t-esc='line.quantity'/></td>
+                                <td class='text-end'><span t-esc='line.inventory_quantity'/></td>
+                                <td class='text-end'><span t-esc='(line.inventory_quantity or 0.0) - (line.quantity or 0.0)'/></td>
+                                <td class='text-end'><span t-field='line.adjustment_cost'/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan='5' class='text-end'><strong>Total</strong></td>
+                            <td class='text-end'><strong><span t-esc="sum((l.adjustment_cost or 0.0) for l in docs)"/></strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

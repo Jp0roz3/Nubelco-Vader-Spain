@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="set_parte_horas" name="XML SET Parte horas Result">
+    <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+      <soap:Body>
+        <set_parte_obrasResponse xmlns="http://vadersl.es/">
+          <set_parte_obrasResult>
+            <Resultado><t t-esc='result'/></Resultado>
+            <Mensaje><t t-esc='msg'/></Mensaje>
+          </set_parte_obrasResult>
+        </set_parte_obrasResponse>
+      </soap:Body>
+    </soap:Envelope>
+  </template>
+</odoo>
